@@ -1,0 +1,54 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Environments / secrets
+.env
+.env.*
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Quarto / notebook render output
+*_files/
+*.quarto_ipynb
+.quarto/
+/.jupyter_cache/
+
+# Data and ML artifacts
+data/
+*.csv
+*.parquet
+*.duckdb
+*.db
+*.pkl
+*.joblib
+*.model
+optuna*.db
+mlruns/
+catboost_info/
+lightning_logs/
+
+# Personal practice / scratch files
+src/streamcast/practice.qmd
+src/streamcast/teachdata.py
