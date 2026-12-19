@@ -188,12 +188,14 @@ import pandas as pd
 from streamcast.forecast import forecast
 
 saved = joblib.load("results/model.joblib")  # only load files you made yourself
-planned = pd.DataFrame({
-    "title": ["#12 Minecraft"],
-    "channel_name": ["<a talent in the warehouse>"],
-    "topic_id": ["Minecraft"],
-    "start": [pd.Timestamp("2026-12-25 21:00", tz="Asia/Tokyo")],
-})
+planned = pd.DataFrame(
+    {
+        "title": ["#12 Minecraft"],
+        "channel_name": ["<a talent in the warehouse>"],
+        "topic_id": ["Minecraft"],
+        "start": [pd.Timestamp("2026-12-25 21:00", tz="Asia/Tokyo")],
+    }
+)
 print(forecast(saved["model"], saved["misses"], saved["history"], planned))
 ```
 
