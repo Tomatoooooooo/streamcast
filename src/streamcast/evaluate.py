@@ -16,6 +16,7 @@ def metrics(actual: pd.Series, predicted: np.ndarray) -> dict[str, float]:
     share = np.abs(predicted / actual - 1)
     return {
         "streams": len(actual),
+        "log_error": float(np.mean(np.abs(np.log(predicted / actual)))),  # the contest's score
         "typical_error": float(np.median(share)),  # half of all misses are smaller
         "within_25pct": float(np.mean(share <= 0.25)),
         "mae": float(np.mean(np.abs(predicted - actual))),

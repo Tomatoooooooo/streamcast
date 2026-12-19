@@ -56,3 +56,4 @@ src/streamcast/teachdata.py
 # Keep test fixtures
 !tests/data/
 !tests/data/*.csv
+!results/model.joblib
