@@ -23,7 +23,8 @@ def test_report_then_forecast(streams, tmp_path, capsys):
         "topic_id": ["talk"],
         "start": [pd.Timestamp("2026-12-05 21:00", tz="Asia/Tokyo")],
     })  # fmt: skip
-    result = forecast(saved["model"], saved["misses"], saved["history"], planned)
+    assert set(saved) == {"model", "misses"}  # no stream data is saved with the model
+    result = forecast(saved["model"], saved["misses"], streams, planned)
     assert (result["low"] < result["forecast"]).all()
     assert (result["forecast"] < result["high"]).all()
 

@@ -52,8 +52,3 @@ lightning_logs/
 # Personal practice / scratch files
 src/streamcast/practice.qmd
 src/streamcast/teachdata.py
-
-# Keep test fixtures
-!tests/data/
-!tests/data/*.csv
-!results/model.joblib

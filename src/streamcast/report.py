@@ -211,7 +211,8 @@ def run(df: pd.DataFrame, out: Path, trials: int = 0) -> str:
 
     # the recipe is settled, so the model we keep may learn from every stream
     final = make_model(chosen, **settings.get(chosen, {})).fit(X, y)
-    joblib.dump({"model": final, "misses": misses, "history": df}, out / "model.joblib")
+    # no stream data goes in the file: forecasting needs history, which the user loads themselves
+    joblib.dump({"model": final, "misses": misses}, out / "model.joblib")
     print(f"\nSaved to {out}/")
     say(
         "predictions.png: real views against the forecast for each final-test stream. "

@@ -58,9 +58,9 @@ uv run streamcast --trials 40 --out results_tuned
 uv run streamcast --db D:/data/holo.duckdb
 ```
 
-Run the tests with `uv run pytest`. They use a saved sample,
-[tests/data/sample_streams.csv](tests/data/sample_streams.csv), so they don't need the
-warehouse.
+Run the tests with `uv run pytest`. They use made-up streams generated in
+[tests/conftest.py](tests/conftest.py), so they need neither the warehouse nor any real
+data.
 
 ### Changing the seeds
 
@@ -98,6 +98,22 @@ tables and keeps streams that:
 
 The target is `view_count`. Rows with no start time or a non-positive count, and
 duplicate ids, are dropped, and the rest are sorted by time.
+
+## Data and credits
+
+This repository contains **no stream data**. The tests use made-up streams, and the saved
+model holds no titles or view counts. You pull your own data with holoclient, using your
+own API keys, and you are responsible for following the terms of the services it uses:
+
+- [Holodex](https://holodex.net/) supplies stream listings
+  ([API terms](https://docs.holodex.net/), under LICENSE).
+- The [YouTube Data API](https://developers.google.com/youtube/terms/developer-policies)
+  supplies view counts. Its policies limit how long API data may be stored (30 days
+  for most of it) and bar redistributing it, so refresh your warehouse and don't publish
+  it.
+
+The charts in [results/](results/) are derived from one such run. This project is not
+affiliated with Holodex, YouTube or Hololive.
 
 ## Example output
 
@@ -171,9 +187,11 @@ Written to `--out` (default [results/](results/)):
   for each final-test stream. The red line is a perfect forecast.
 - [results/importance.png](results/importance.png): SHAP importance, the average
   push of each feature on the forecast.
-- [results/model.joblib](results/model.joblib): the chosen model, refit on all
-  streams, with its past misses and the stream history.
-  
+- `results/model.joblib`: the chosen model, refit on all streams, with its past misses
+  (they set the forecast ranges). It holds no stream data. It is not in this repo (it
+  is about 85 MB and git-ignored), so run `uv run streamcast` to create it. Forecasting
+  also needs a stream history, which you load from your own warehouse.
+
 ![Forecast and result](results/predictions.png)
 ![What the model relies on](results/importance.png)
 
@@ -185,9 +203,11 @@ Load the saved model and pass the streams you've announced. `planned` needs
 ```python
 import joblib
 import pandas as pd
+from streamcast.data import load_warehouse
 from streamcast.forecast import forecast
 
 saved = joblib.load("results/model.joblib")  # only load files you made yourself
+history = load_warehouse()  # the past streams the features are built from
 planned = pd.DataFrame(
     {
         "title": ["#12 Minecraft"],
@@ -196,7 +216,7 @@ planned = pd.DataFrame(
         "start": [pd.Timestamp("2026-12-25 21:00", tz="Asia/Tokyo")],
     }
 )
-print(forecast(saved["model"], saved["misses"], saved["history"], planned))
+print(forecast(saved["model"], saved["misses"], history, planned))
 ```
 
 It returns `low`, `forecast` and `high` views per stream, where the range held for
