@@ -2,7 +2,7 @@
 
 Forecast how many views a live stream will get, a day before it starts, using only
 the talent's own history. Built on the DuckDB warehouse that
-[holoclient](../holoclient) fills with Holodex and YouTube data.
+[holoclient](https://github.com/Tomatoooooooo/holoclient) fills with Holodex and YouTube data.
 
 One command picks the best model, tests it once on streams it has never seen, says
 whether it beats a simple baseline, and saves charts plus the fitted model.
@@ -75,7 +75,7 @@ same data gives identical results:
 ## Data and holoclient
 
 streamcast never calls an API. It reads the DuckDB file that
-[holoclient](../holoclient) builds, opened read-only, from
+[holoclient](https://github.com/Tomatoooooooo/holoclient) builds, opened read-only, from
 **`../holoclient/holo.duckdb`**. That path is relative to where you run the command,
 so keep the two projects side by side and run from the streamcast folder (or pass
 `--db`).
