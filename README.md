@@ -187,10 +187,7 @@ Written to `--out` (default [results/](results/)):
   for each final-test stream. The red line is a perfect forecast.
 - [results/importance.png](results/importance.png): SHAP importance, the average
   push of each feature on the forecast.
-- `results/model.joblib`: the chosen model, refit on all streams, with its past misses
-  (they set the forecast ranges). It holds no stream data. It is not in this repo (it
-  is about 85 MB and git-ignored), so run `uv run streamcast` to create it. Forecasting
-  also needs a stream history, which you load from your own warehouse.
+- `results/model.joblib`: the chosen model, run `uv run streamcast` to create it.
 
 ![Forecast and result](results/predictions.png)
 ![What the model relies on](results/importance.png)
